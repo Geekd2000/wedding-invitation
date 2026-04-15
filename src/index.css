@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Wedding Theme - Rose Gold & Champagne */
+    --background: 35 30% 98%;
+    --foreground: 20 30% 20%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 20 30% 20%;
+    
+    --primary: 350 65% 65%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 45 60% 85%;
+    --secondary-foreground: 20 30% 25%;
+    
+    --accent: 350 55% 75%;
+    --accent-foreground: 20 30% 20%;
+    
+    --muted: 35 20% 95%;
+    --muted-foreground: 20 15% 50%;
+    
+    --border: 35 25% 90%;
+    --input: 35 25% 90%;
+    --ring: 350 65% 65%;
+    
+    --radius: 0.75rem;
+    
+    /* Custom gradients */
+    --gradient-warm: linear-gradient(135deg, hsl(350 65% 65%), hsl(30 70% 75%));
+    --gradient-soft: linear-gradient(180deg, hsl(35 30% 98%), hsl(350 40% 96%));
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 0% / 0.3), hsl(0 0% 0% / 0.6));
+    
+    /* Shadows */
+    --shadow-elegant: 0 10px 40px -10px hsl(350 50% 50% / 0.2);
+    --shadow-soft: 0 4px 20px hsl(35 30% 60% / 0.15);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.5);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary));
+  }
+}
+
+@layer components {
+  .section-fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  
+  .section-fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .ornament {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .ornament::before,
+  .ornament::after {
+    content: '✦';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: hsl(var(--primary));
+    font-size: 0.75rem;
+    opacity: 0.6;
+  }
+  
+  .ornament::before {
+    left: -1.5rem;
+  }
+  
+  .ornament::after {
+    right: -1.5rem;
+  }
+}
